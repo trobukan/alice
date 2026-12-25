@@ -78,13 +78,11 @@ body {
 	padding: 72px 24px;
 	background-color: var(--bg);
 	background-image:
-		url("/assets/fondo-destellos.svg?v=2"),
 		linear-gradient(to right, rgba(184, 221, 243, 0.5) 1px, transparent 1px),
 		linear-gradient(to bottom, rgba(184, 221, 243, 0.5) 1px, transparent 1px);
-	background-size: cover, 40px 40px, 40px 40px;
-	background-position: center bottom, 20px 20px, 20px 20px;
-	background-repeat: no-repeat, repeat, repeat;
-	background-attachment: fixed;
+	background-size: 40px 40px, 40px 40px;
+	background-position: 20px 20px, 20px 20px;
+	background-repeat: repeat, repeat;
 	color: var(--ink);
 	font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	font-size: 16px;
@@ -379,11 +377,6 @@ body {
 
 	body {
 		padding: 28px 14px 36px;
-		background-image:
-			linear-gradient(to right, rgba(184, 221, 243, 0.5) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(184, 221, 243, 0.5) 1px, transparent 1px);
-		background-size: 40px 40px, 40px 40px;
-		background-position: 20px 20px, 20px 20px;
 	}
 
 	.letter-card {
