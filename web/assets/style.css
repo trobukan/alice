@@ -112,6 +112,34 @@ body {
 	box-shadow:
 		inset 0 0 0 1px var(--stroke),
 		0 8px 24px -8px rgba(22, 70, 110, 0.2);
+	animation: card-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	transition: box-shadow 220ms ease;
+}
+
+.card:nth-child(2) {
+	animation-delay: 80ms;
+}
+
+.card:nth-child(3) {
+	animation-delay: 160ms;
+}
+
+.card:hover {
+	box-shadow:
+		inset 0 0 0 1px #cde1f0,
+		0 12px 28px -10px rgba(22, 70, 110, 0.24);
+}
+
+@keyframes card-enter {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .kicker,
@@ -135,6 +163,21 @@ body {
 	line-height: 1.5;
 	letter-spacing: 0.2px;
 	color: var(--blue);
+}
+
+.cursor {
+	display: inline-block;
+	animation: cursor-blink 1.15s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+	0%, 55% {
+		opacity: 1;
+	}
+
+	56%, 100% {
+		opacity: 0;
+	}
 }
 
 .epigraph {
@@ -489,6 +532,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.card,
+	.cursor,
+	.song-player {
+		animation: none;
+	}
+
+	.card,
 	.song-row,
 	.play {
 		transition: none;
@@ -496,10 +546,6 @@ body {
 
 	.song-details::details-content {
 		transition: none;
-	}
-
-	.song-player {
-		animation: none;
 	}
 
 	.song-row:hover .play,

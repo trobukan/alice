@@ -10,14 +10,14 @@
 	<link rel="icon" type="image/png" href="/assets/moox_icon.png">
 	<link rel="apple-touch-icon" href="/assets/moox_icon.png">
 	<link rel="preconnect" href="https://open.spotify.com">
-	<link rel="stylesheet" href="/assets/style.css?v=6">
+	<link rel="stylesheet" href="/assets/style.css?v=7">
 </head>
 
 <body>
 	<main class="cards">
 		<article class="card letter-card">
 			<header class="letter-head">
-				<p class="kicker">{{ .Content.Letter.Kicker }}</p>
+				<p class="kicker">{{ .Content.Letter.Kicker }}<span class="cursor" aria-hidden="true">_</span></p>
 				<div class="epigraph">
 					{{- range .Content.Letter.Epigraph }}
 					<p>{{ . }}</p>

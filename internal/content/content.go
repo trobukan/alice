@@ -75,7 +75,7 @@ func SiteContent() Site {
 			Location: loveLocation,
 		},
 		Letter: Letter{
-			Kicker: "[01] > para alice, mi esposa_",
+			Kicker: "[01] > para alice, mi esposa",
 			Epigraph: []string{
 				"me encanta.",
 				"me encanta encontrar tranquilidad y olvidarme de todo cuando estoy junto a ti, porque solamente puedo pensar en vos.",
