@@ -16,7 +16,7 @@ import (
 
 const (
 	contentSecurityPolicy = "default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src https://open.spotify.com; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
-	assetCacheControl     = "public, max-age=86400"
+	assetCacheControl     = "public, max-age=300"
 )
 
 type page struct {
