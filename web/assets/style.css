@@ -53,8 +53,8 @@
 }
 
 :root {
-	--bg: #6cc2ee;
-	--card: #fff7ef;
+	--bg: #f7fbfe;
+	--card: #fffbf7;
 	--ink: #1f2a3a;
 	--text: #33465a;
 	--muted: #6f8498;
@@ -76,7 +76,15 @@ body {
 	margin: 0;
 	min-height: 100vh;
 	padding: 72px 24px;
-	background: var(--bg);
+	background-color: var(--bg);
+	background-image:
+		url("/assets/fondo-destellos.svg"),
+		linear-gradient(to right, rgba(184, 221, 243, 0.5) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(184, 221, 243, 0.5) 1px, transparent 1px);
+	background-size: cover, 40px 40px, 40px 40px;
+	background-position: center, 20px 20px, 20px 20px;
+	background-repeat: no-repeat, repeat, repeat;
+	background-attachment: fixed;
 	color: var(--ink);
 	font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	font-size: 16px;
@@ -371,6 +379,11 @@ body {
 
 	body {
 		padding: 28px 14px 36px;
+		background-image:
+			linear-gradient(to right, rgba(184, 221, 243, 0.5) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(184, 221, 243, 0.5) 1px, transparent 1px);
+		background-size: 40px 40px, 40px 40px;
+		background-position: 20px 20px, 20px 20px;
 	}
 
 	.letter-card {

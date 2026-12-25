@@ -68,7 +68,7 @@ func SiteContent() Site {
 	return Site{
 		Meta: Meta{
 			Title:      "Para Alice",
-			ThemeColor: "#6cc2ee",
+			ThemeColor: "#f7fbfe",
 		},
 		Relationship: Relationship{
 			Since:    time.Date(2026, time.August, 27, 0, 0, 0, 0, loveLocation),

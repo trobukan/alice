@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1351" viewBox="0 0 1280 1351" preserveAspectRatio="xMidYMid slice">
+	<defs>
+		<linearGradient id="sparkleGrad" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#D8EFFC"/>
+			<stop offset="0.5" stop-color="#A9DBF7"/>
+			<stop offset="1" stop-color="#7EC4EF"/>
+		</linearGradient>
+		<linearGradient id="flareGrad" x1="0" y1="1" x2="0" y2="0">
+			<stop offset="0" stop-color="#8ACDF2"/>
+			<stop offset="0.45" stop-color="#B4DFF8"/>
+			<stop offset="1" stop-color="#DDF1FC"/>
+		</linearGradient>
+	</defs>
+
+	<g fill="none" stroke="#B5DDF5" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round">
+		<path d="M0 170 C84 172 140 206 172 330"/>
+		<path d="M0 405 C84 398 140 372 172 330"/>
+		<path d="M1280 860 C1196 862 1140 896 1108 1020"/>
+		<path d="M1280 1095 C1196 1088 1140 1062 1108 1020"/>
+	</g>
+
+	<path d="M165 1036 C169 1186 177 1256 185 1305 C211 1319 237 1335 261 1351 L69 1351 C93 1335 119 1319 145 1305 C153 1256 161 1186 165 1036Z" fill="url(#flareGrad)"/>
+	<path d="M1115 1021 C1119 1171 1127 1241 1135 1290 C1161 1304 1187 1320 1213 1351 L1017 1351 C1043 1320 1069 1304 1095 1290 C1103 1241 1111 1171 1115 1021Z" fill="url(#flareGrad)"/>
+
+	<g>
+		<path d="M168 492 Q168 570 216 570 Q168 570 168 648 Q168 570 120 570 Q168 570 168 492Z" fill="url(#sparkleGrad)"/>
+		<path d="M168 538 Q168 570 184 570 Q168 570 168 602 Q168 570 152 570 Q168 570 168 538Z" fill="#FFFFFF" fill-opacity="0.85"/>
+
+		<path d="M88 256 Q88 286 106 286 Q88 286 88 316 Q88 286 70 286 Q88 286 88 256Z" fill="url(#sparkleGrad)" fill-opacity="0.85"/>
+		<path d="M88 276 Q88 286 94 286 Q88 286 88 296 Q88 286 82 286 Q88 286 88 276Z" fill="#FFFFFF" fill-opacity="0.72"/>
+
+		<path d="M252 130 Q252 150 264 150 Q252 150 252 170 Q252 150 240 150 Q252 150 252 130Z" fill="url(#sparkleGrad)" fill-opacity="0.7"/>
+		<path d="M252 143 Q252 150 256 150 Q252 150 252 157 Q252 150 248 150 Q252 150 252 143Z" fill="#FFFFFF" fill-opacity="0.6"/>
+
+		<path d="M1112 718 Q1112 800 1162 800 Q1112 800 1112 882 Q1112 800 1062 800 Q1112 800 1112 718Z" fill="url(#sparkleGrad)"/>
+		<path d="M1112 766 Q1112 800 1129 800 Q1112 800 1112 834 Q1112 800 1095 800 Q1112 800 1112 766Z" fill="#FFFFFF" fill-opacity="0.85"/>
+
+		<path d="M1194 304 Q1194 334 1212 334 Q1194 334 1194 364 Q1194 334 1176 334 Q1194 334 1194 304Z" fill="url(#sparkleGrad)" fill-opacity="0.85"/>
+		<path d="M1194 324 Q1194 334 1200 334 Q1194 334 1194 344 Q1194 334 1188 334 Q1194 334 1194 324Z" fill="#FFFFFF" fill-opacity="0.72"/>
+
+		<path d="M1036 1090 Q1036 1116 1052 1116 Q1036 1116 1036 1142 Q1036 1116 1020 1116 Q1036 1116 1036 1090Z" fill="url(#sparkleGrad)" fill-opacity="0.75"/>
+		<path d="M1036 1107 Q1036 1116 1041 1116 Q1036 1116 1036 1125 Q1036 1116 1031 1116 Q1036 1116 1036 1107Z" fill="#FFFFFF" fill-opacity="0.64"/>
+
+		<path d="M640 1294 Q640 1318 656 1318 Q640 1318 640 1342 Q640 1318 624 1318 Q640 1318 640 1294Z" fill="url(#sparkleGrad)" fill-opacity="0.8"/>
+		<path d="M640 1310 Q640 1318 645 1318 Q640 1318 640 1326 Q640 1318 635 1318 Q640 1318 640 1310Z" fill="#FFFFFF" fill-opacity="0.68"/>
+	</g>
+
+	<circle cx="630" cy="32" r="8" fill="#9DD5F5" fill-opacity="0.9"/>
+	<circle cx="648" cy="32" r="8" fill="#9DD5F5" fill-opacity="0.9"/>
+</svg>
