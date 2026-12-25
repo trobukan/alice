@@ -1,0 +1,13 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/main ."
+  entrypoint = "./tmp/main"
+  include_ext = ["go", "html", "css", "js", "svg", "woff2"]
+  exclude_dir = ["tmp", ".git"]
+  exclude_regex = ["_test\\.go$"]
+  delay = 300
+
+[log]
+  time = true
