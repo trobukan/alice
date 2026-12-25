@@ -134,7 +134,7 @@ body {
 .epigraph {
 	max-width: 460px;
 	padding-top: 1.48em;
-	color: #4f657a;
+	color: var(--text);
 	font-size: 16px;
 	line-height: 1.48;
 	letter-spacing: -0.1056px;
