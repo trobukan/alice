@@ -1,10 +1,31 @@
 package content
 
+import (
+	"time"
+	_ "time/tzdata"
+)
+
+var loveLocation = mustLoadLocation("America/Santiago")
+
+func mustLoadLocation(name string) *time.Location {
+	loc, err := time.LoadLocation(name)
+	if err != nil {
+		panic(err)
+	}
+	return loc
+}
+
 type Site struct {
-	Meta    Meta
-	Letter  Letter
-	Profile Profile
-	Song    Song
+	Meta         Meta
+	Relationship Relationship
+	Letter       Letter
+	Profile      Profile
+	Song         Song
+}
+
+type Relationship struct {
+	Since    time.Time
+	Location *time.Location
 }
 
 type Meta struct {
@@ -48,6 +69,10 @@ func SiteContent() Site {
 		Meta: Meta{
 			Title:      "Para Alice",
 			ThemeColor: "#6cc2ee",
+		},
+		Relationship: Relationship{
+			Since:    time.Date(2026, time.August, 27, 0, 0, 0, 0, loveLocation),
+			Location: loveLocation,
 		},
 		Letter: Letter{
 			Kicker: "[01] > para alice, mi esposa_",

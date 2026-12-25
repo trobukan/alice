@@ -36,17 +36,23 @@ func plural(n int, one, many string) string {
 	return fmt.Sprintf("%d %s", n, many)
 }
 
-var LoveStart = time.Date(2026, time.August, 27, 0, 0, 0, 0, time.UTC)
-
-func YearsMonthsDaysSince(start, now time.Time) (int, int, int) {
-	nowDate := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
-	if nowDate.Before(start) {
-		return 0, 0, 0
+func Since(start, now time.Time, loc *time.Location) Lovers {
+	if loc == nil {
+		loc = time.UTC
 	}
 
-	years := nowDate.Year() - start.Year()
-	months := int(nowDate.Month()) - int(start.Month())
-	if nowDate.Day() < start.Day() {
+	startLocal := start.In(loc)
+	nowLocal := now.In(loc)
+
+	startDate := time.Date(startLocal.Year(), startLocal.Month(), startLocal.Day(), 0, 0, 0, 0, time.UTC)
+	nowDate := time.Date(nowLocal.Year(), nowLocal.Month(), nowLocal.Day(), 0, 0, 0, 0, time.UTC)
+	if nowDate.Before(startDate) {
+		return Lovers{}
+	}
+
+	years := nowDate.Year() - startDate.Year()
+	months := int(nowDate.Month()) - int(startDate.Month())
+	if nowDate.Day() < startDate.Day() {
 		months--
 	}
 	if months < 0 {
@@ -54,8 +60,8 @@ func YearsMonthsDaysSince(start, now time.Time) (int, int, int) {
 		months += 12
 	}
 
-	anchor := start.AddDate(years, months, 0)
+	anchor := startDate.AddDate(years, months, 0)
 	days := int(nowDate.Sub(anchor) / (24 * time.Hour))
 
-	return years, months, days
+	return Lovers{Years: years, Months: months, Days: days}
 }

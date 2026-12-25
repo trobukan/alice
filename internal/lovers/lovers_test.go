@@ -3,6 +3,7 @@ package lovers
 import (
 	"testing"
 	"time"
+	_ "time/tzdata"
 )
 
 func TestLoversSpan(t *testing.T) {
@@ -27,28 +28,62 @@ func TestLoversSpan(t *testing.T) {
 	}
 }
 
-func TestYearsMonthsDaysSince(t *testing.T) {
+func TestSince(t *testing.T) {
 	start := time.Date(2026, time.August, 27, 0, 0, 0, 0, time.UTC)
 	cases := []struct {
-		name   string
-		now    time.Time
-		years  int
-		months int
-		days   int
+		name string
+		now  time.Time
+		want Lovers
 	}{
-		{"same day", time.Date(2026, time.August, 27, 0, 0, 0, 0, time.UTC), 0, 0, 0},
-		{"day before next month", time.Date(2026, time.September, 26, 0, 0, 0, 0, time.UTC), 0, 0, 30},
-		{"first month", time.Date(2026, time.September, 27, 0, 0, 0, 0, time.UTC), 0, 1, 0},
-		{"christmas 2026", time.Date(2026, time.December, 23, 0, 0, 0, 0, time.UTC), 0, 3, 26},
-		{"one year", time.Date(2027, time.August, 27, 0, 0, 0, 0, time.UTC), 1, 0, 0},
-		{"day before one year", time.Date(2027, time.August, 26, 0, 0, 0, 0, time.UTC), 0, 11, 30},
-		{"before start", time.Date(2026, time.August, 20, 0, 0, 0, 0, time.UTC), 0, 0, 0},
+		{"same day", time.Date(2026, time.August, 27, 0, 0, 0, 0, time.UTC), Lovers{0, 0, 0}},
+		{"day before next month", time.Date(2026, time.September, 26, 0, 0, 0, 0, time.UTC), Lovers{0, 0, 30}},
+		{"first month", time.Date(2026, time.September, 27, 0, 0, 0, 0, time.UTC), Lovers{0, 1, 0}},
+		{"christmas 2026", time.Date(2026, time.December, 23, 0, 0, 0, 0, time.UTC), Lovers{0, 3, 26}},
+		{"one year", time.Date(2027, time.August, 27, 0, 0, 0, 0, time.UTC), Lovers{1, 0, 0}},
+		{"day before one year", time.Date(2027, time.August, 26, 0, 0, 0, 0, time.UTC), Lovers{0, 11, 30}},
+		{"before start", time.Date(2026, time.August, 20, 0, 0, 0, 0, time.UTC), Lovers{0, 0, 0}},
 	}
 
 	for _, tc := range cases {
-		years, months, days := YearsMonthsDaysSince(start, tc.now)
-		if years != tc.years || months != tc.months || days != tc.days {
-			t.Errorf("%s: got %d years, %d months, %d days; want %d years, %d months, %d days", tc.name, years, months, days, tc.years, tc.months, tc.days)
+		if got := Since(start, tc.now, time.UTC); got != tc.want {
+			t.Errorf("%s: got %+v, want %+v", tc.name, got, tc.want)
+		}
+	}
+}
+
+func TestSinceUsesLocationCalendarDate(t *testing.T) {
+	loc, err := time.LoadLocation("America/Santiago")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	start := time.Date(2026, time.August, 27, 0, 0, 0, 0, loc)
+
+	cases := []struct {
+		name string
+		now  time.Time
+		want Lovers
+	}{
+		{
+			name: "late evening local is still previous day in UTC",
+			now:  time.Date(2026, time.August, 28, 2, 0, 0, 0, time.UTC),
+			want: Lovers{0, 0, 0},
+		},
+		{
+			name: "after local midnight",
+			now:  time.Date(2026, time.August, 28, 4, 30, 0, 0, time.UTC),
+			want: Lovers{0, 0, 1},
+		},
+		{
+			name: "summer time offset",
+			now:  time.Date(2026, time.December, 23, 12, 0, 0, 0, time.UTC),
+			want: Lovers{0, 3, 26},
+		},
+	}
+
+	for _, tc := range cases {
+		if got := Since(start, tc.now, loc); got != tc.want {
+			t.Errorf("%s: got %+v, want %+v", tc.name, got, tc.want)
 		}
 	}
 }

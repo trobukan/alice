@@ -28,11 +28,11 @@ func New() http.Handler {
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.FileServer(http.FS(assets))))
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		years, months, days := lovers.YearsMonthsDaysSince(lovers.LoveStart, time.Now())
+			site := content.SiteContent()
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		tmpl.Execute(w, page{
-			Lovers:  lovers.Lovers{Years: years, Months: months, Days: days},
-			Content: content.SiteContent(),
+			Lovers:  lovers.Since(site.Relationship.Since, time.Now(), site.Relationship.Location),
+			Content: site,
 		})
 	})
 
