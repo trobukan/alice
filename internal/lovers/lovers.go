@@ -1,4 +1,4 @@
-package main
+package lovers
 
 import (
 	"fmt"
@@ -36,9 +36,9 @@ func plural(n int, one, many string) string {
 	return fmt.Sprintf("%d %s", n, many)
 }
 
-var loveStart = time.Date(2026, time.August, 27, 0, 0, 0, 0, time.UTC)
+var LoveStart = time.Date(2026, time.August, 27, 0, 0, 0, 0, time.UTC)
 
-func yearsMonthsDaysSince(start, now time.Time) (int, int, int) {
+func YearsMonthsDaysSince(start, now time.Time) (int, int, int) {
 	nowDate := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
 	if nowDate.Before(start) {
 		return 0, 0, 0

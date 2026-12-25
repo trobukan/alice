@@ -1,4 +1,4 @@
-package main
+package lovers
 
 import (
 	"testing"
@@ -46,7 +46,7 @@ func TestYearsMonthsDaysSince(t *testing.T) {
 	}
 
 	for _, tc := range cases {
-		years, months, days := yearsMonthsDaysSince(start, tc.now)
+		years, months, days := YearsMonthsDaysSince(start, tc.now)
 		if years != tc.years || months != tc.months || days != tc.days {
 			t.Errorf("%s: got %d years, %d months, %d days; want %d years, %d months, %d days", tc.name, years, months, days, tc.years, tc.months, tc.days)
 		}

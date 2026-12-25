@@ -1,4 +1,4 @@
-package main
+package content
 
 type Site struct {
 	Meta    Meta
@@ -43,7 +43,7 @@ type Song struct {
 	IFrameTitle string
 }
 
-func siteContent() Site {
+func SiteContent() Site {
 	return Site{
 		Meta: Meta{
 			Title:      "Para Alice",
