@@ -1,0 +1,89 @@
+package main
+
+type Site struct {
+	Meta    Meta
+	Letter  Letter
+	Profile Profile
+	Song    Song
+}
+
+type Meta struct {
+	Title      string
+	ThemeColor string
+}
+
+type Letter struct {
+	Kicker   string
+	Epigraph []string
+	Body     []string
+	AgeLabel string
+	AgeSub   string
+}
+
+type Profile struct {
+	Index     string
+	Name      string
+	Avatar    string
+	AvatarAlt string
+	Likes     []Like
+}
+
+type Like struct {
+	Label string
+	Value string
+}
+
+type Song struct {
+	Kicker      string
+	Title       string
+	Help        string
+	Cover       string
+	CoverAlt    string
+	EmbedURL    string
+	IFrameTitle string
+}
+
+func siteContent() Site {
+	return Site{
+		Meta: Meta{
+			Title:      "Para Alice",
+			ThemeColor: "#6cc2ee",
+		},
+		Letter: Letter{
+			Kicker: "[01] > para alice, mi esposa_",
+			Epigraph: []string{
+				"me encanta.",
+				"me encanta encontrar tranquilidad y olvidarme de todo cuando estoy junto a ti, porque solamente puedo pensar en vos.",
+				"me encanta las cosas que dices, la forma en que me hablas, tus palabras y tus ocurrencias.",
+				"me encanta tenerte en mi vida, poder coincidir contigo y descubrir, cada dia, que hay muchisimas razones por las que me enamoro mas de vos.",
+			},
+			Body: []string{
+				"gracias por estar conmigo durante este año, por todo el cariño que me das y por hacerme sentir querido.",
+				"no sabes lo feliz que me hace tenerte en mi vida. yo te amo muchisimo.",
+			},
+			AgeLabel: "Hace",
+			AgeSub:   "que somos pololos.",
+		},
+		Profile: Profile{
+			Index:     "[02]",
+			Name:      "ALICE",
+			Avatar:    "/assets/moox_icon.png",
+			AvatarAlt: "Icono de Alice",
+			Likes: []Like{
+				{Label: "LUGAR FAVORITO", Value: "la playa"},
+				{Label: "COMIDA", Value: "sushi, pastel de choclo"},
+				{Label: "ANIMALES", Value: "gatos, conejos, pandas rojos y ardillas voladoras"},
+				{Label: "FLORES", Value: "camelias, peonías, lirios, gerberas, tulipanes y dalias"},
+			},
+		},
+		Song: Song{
+			Kicker:      "[03] nuestra canción",
+			Title:       "Tú y Yo - Original",
+			Help:        "toca para escuchar",
+			Cover:       "/assets/cover.jpg",
+			CoverAlt:    "Portada de Tú y Yo - Original",
+			EmbedURL:    "https://open.spotify.com/embed/track/2WvSzsDOhSpZSqRdHwFAQD?utm_source=generator",
+			IFrameTitle: "Tú y Yo - Original en Spotify",
+		},
+	}
+}
