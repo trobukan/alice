@@ -25,11 +25,17 @@ type page struct {
 	Title   string
 	Active  string
 	Section *section
+	Daily   *daily
 }
 
 type section struct {
 	Key   string
 	Title string
+}
+
+type daily struct {
+	Index int
+	Day   int
 }
 
 type app struct {
@@ -56,7 +62,7 @@ func newHandler(site content.Site, now func() time.Time) http.Handler {
 
 	mux.HandleFunc("GET /{$}", a.home)
 	mux.HandleFunc("GET /nuestra-historia", a.section(section{Key: "historia", Title: "nuestra historia"}))
-	mux.HandleFunc("GET /mensajes-diarios", a.section(section{Key: "mensajes", Title: "mensajes diarios"}))
+	mux.HandleFunc("GET /mensajes-diarios", a.dailyMessages)
 	mux.HandleFunc("GET /recuerdos", a.section(section{Key: "recuerdos", Title: "recuerdos"}))
 	mux.HandleFunc("GET /health", health)
 
@@ -81,6 +87,19 @@ func (a *app) section(sec section) http.HandlerFunc {
 			Section: &sec,
 		})
 	}
+}
+
+func (a *app) dailyMessages(w http.ResponseWriter, r *http.Request) {
+	now := a.now()
+	a.render(w, "mensajes-diarios.html", page{
+		Content: a.site,
+		Title:   a.site.DailyMessages.Kicker + " — " + a.site.Meta.Title,
+		Active:  "mensajes",
+		Daily: &daily{
+			Index: a.site.DailyMessages.IndexAt(now),
+			Day:   a.site.DailyMessages.DayNumber(now),
+		},
+	})
 }
 
 func (a *app) render(w http.ResponseWriter, name string, data page) {

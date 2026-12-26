@@ -473,6 +473,26 @@ body {
 	padding: 34px var(--pad);
 }
 
+/* Daily messages */
+
+.daily-card {
+	padding: 34px var(--pad);
+}
+
+.daily-message {
+	margin: 0;
+	max-width: 480px;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.65;
+	letter-spacing: -0.1px;
+	color: var(--text);
+}
+
+.daily-message[hidden] {
+	display: none;
+}
+
 .section-placeholder {
 	margin: 0;
 	font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -675,6 +695,15 @@ body {
 
 	.name {
 		font-size: 28px;
+	}
+
+	.daily-card {
+		padding-top: 28px;
+		padding-bottom: 30px;
+	}
+
+	.daily-message {
+		font-size: 18px;
 	}
 
 	.likes {

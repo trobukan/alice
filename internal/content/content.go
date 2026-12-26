@@ -16,12 +16,13 @@ func mustLoadLocation(name string) *time.Location {
 }
 
 type Site struct {
-	Meta         Meta
-	Nav          []NavItem
-	Relationship Relationship
-	Letter       Letter
-	Profile      Profile
-	Songs        Songs
+	Meta          Meta
+	Nav           []NavItem
+	Relationship  Relationship
+	Letter        Letter
+	Profile       Profile
+	Songs         Songs
+	DailyMessages DailyMessages
 }
 
 type Meta struct {
@@ -78,6 +79,30 @@ type Song struct {
 	CoverAlt    string
 	EmbedURL    string
 	IFrameTitle string
+}
+
+type DailyMessages struct {
+	Kicker string
+	Start  time.Time
+	Items  []string
+}
+
+// DayNumber returns the Santiago calendar day as a whole number of days since
+// the Unix epoch, so date differences are unaffected by timezone offsets or DST.
+func (d DailyMessages) DayNumber(t time.Time) int {
+	year, month, day := t.In(loveLocation).Date()
+	return int(time.Date(year, month, day, 0, 0, 0, 0, time.UTC).Unix() / 86400)
+}
+
+func (d DailyMessages) IndexAt(t time.Time) int {
+	if len(d.Items) == 0 {
+		return 0
+	}
+	index := (d.DayNumber(t) - d.DayNumber(d.Start)) % len(d.Items)
+	if index < 0 {
+		index += len(d.Items)
+	}
+	return index
 }
 
 func SiteContent() Site {
@@ -190,6 +215,13 @@ func SiteContent() Site {
 					EmbedURL:    "https://open.spotify.com/embed/track/0MBAAWsk90ti67B9pHhsNE?utm_source=generator",
 					IFrameTitle: "Me Enamore en Spotify",
 				},
+			},
+		},
+		DailyMessages: DailyMessages{
+			Kicker: "mensajes diarios",
+			Start:  time.Date(2026, time.December, 26, 0, 0, 0, 0, loveLocation),
+			Items: []string{
+				`Si hubiéramos sido girasoles, te habría confundido con la mañana. Mientras las demás flores miraban al cielo, yo solo te habría seguido a vos, preguntándome por qué le decían “luz del sol” a lo que en realidad era tu rostro.`,
 			},
 		},
 	}

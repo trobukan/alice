@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/trobukan/alice/web"
 )
@@ -82,6 +83,14 @@ func TestSiteContent(t *testing.T) {
 		}
 	}
 
+	if site.DailyMessages.Kicker == "" {
+		t.Error("DailyMessages.Kicker is empty")
+	}
+	if site.DailyMessages.Start.IsZero() {
+		t.Error("DailyMessages.Start is zero")
+	}
+	requireStrings(t, "DailyMessages.Items", site.DailyMessages.Items)
+
 	if site.Songs.Kicker == "" {
 		t.Error("Songs.Kicker is empty")
 	}
@@ -113,6 +122,38 @@ func TestSiteContent(t *testing.T) {
 		if u.Scheme != "https" || u.Host != "open.spotify.com" {
 			t.Errorf("Songs.Items[%d].EmbedURL = %q, want https://open.spotify.com/...", i, song.EmbedURL)
 		}
+	}
+}
+
+func TestDailyMessagesRotation(t *testing.T) {
+	start := time.Date(2026, time.December, 26, 0, 0, 0, 0, loveLocation)
+	messages := DailyMessages{
+		Start: start,
+		Items: []string{"primero", "segundo", "tercero"},
+	}
+
+	cases := []struct {
+		name string
+		at   time.Time
+		want int
+	}{
+		{"start of day", time.Date(2026, time.December, 26, 0, 0, 0, 0, loveLocation), 0},
+		{"same day late", time.Date(2026, time.December, 26, 23, 59, 59, 0, loveLocation), 0},
+		{"next day", time.Date(2026, time.December, 27, 0, 0, 0, 0, loveLocation), 1},
+		{"third day", time.Date(2026, time.December, 28, 12, 0, 0, 0, loveLocation), 2},
+		{"cycles", time.Date(2026, time.December, 29, 12, 0, 0, 0, loveLocation), 0},
+		{"before start", time.Date(2026, time.December, 25, 12, 0, 0, 0, loveLocation), 2},
+		{"utc midnight still same santiago day", time.Date(2026, time.December, 27, 2, 0, 0, 0, time.UTC), 0},
+		{"after santiago midnight", time.Date(2026, time.December, 27, 3, 0, 0, 0, time.UTC), 1},
+	}
+	for _, tc := range cases {
+		if got := messages.IndexAt(tc.at); got != tc.want {
+			t.Errorf("%s: IndexAt(%s) = %d, want %d", tc.name, tc.at.Format(time.RFC3339), got, tc.want)
+		}
+	}
+
+	if got := (DailyMessages{Start: start}).IndexAt(start); got != 0 {
+		t.Errorf("empty messages: IndexAt = %d, want 0", got)
 	}
 }
 

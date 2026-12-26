@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -65,7 +66,6 @@ func TestSectionPages(t *testing.T) {
 		title  string
 	}{
 		{"/nuestra-historia", "historia", "nuestra historia"},
-		{"/mensajes-diarios", "mensajes", "mensajes diarios"},
 		{"/recuerdos", "recuerdos", "recuerdos"},
 	}
 	for _, p := range pages {
@@ -87,6 +87,50 @@ func TestSectionPages(t *testing.T) {
 		}
 		if !strings.Contains(body, p.title) {
 			t.Errorf("%s: body missing section title %q", p.path, p.title)
+		}
+	}
+}
+
+func TestDailyMessages(t *testing.T) {
+	site := content.SiteContent()
+	site.DailyMessages.Items = []string{"primero", "segundo", "tercero"}
+
+	cases := []struct {
+		name        string
+		now         time.Time
+		wantIndex   int
+		wantVisible string
+	}{
+		{"start day", time.Date(2026, time.December, 26, 15, 0, 0, 0, time.UTC), 0, "primero"},
+		{"still same day in santiago", time.Date(2026, time.December, 27, 2, 0, 0, 0, time.UTC), 0, "primero"},
+		{"next day in santiago", time.Date(2026, time.December, 27, 3, 0, 0, 0, time.UTC), 1, "segundo"},
+	}
+	for _, tc := range cases {
+		h := newHandler(site, func() time.Time { return tc.now })
+		req := httptest.NewRequest(http.MethodGet, "/mensajes-diarios", nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s: status = %d, want %d", tc.name, rec.Code, http.StatusOK)
+		}
+		if got := rec.Header().Get("Content-Type"); !strings.HasPrefix(got, "text/html") {
+			t.Errorf("%s: Content-Type = %q, want text/html", tc.name, got)
+		}
+		body := rec.Body.String()
+		if !strings.Contains(body, `data-index="`+strconv.Itoa(tc.wantIndex)+`"`) {
+			t.Errorf("%s: body missing data-index=%d", tc.name, tc.wantIndex)
+		}
+		if !strings.Contains(body, `<p class="daily-message" data-daily-message>`+tc.wantVisible+`</p>`) {
+			t.Errorf("%s: body missing visible message %q", tc.name, tc.wantVisible)
+		}
+		for _, item := range site.DailyMessages.Items {
+			if item != tc.wantVisible && !strings.Contains(body, `<p class="daily-message" data-daily-message hidden>`+item+`</p>`) {
+				t.Errorf("%s: body missing hidden message %q", tc.name, item)
+			}
+		}
+		if !strings.Contains(body, `href="/mensajes-diarios" class="is-active" aria-current="page"`) {
+			t.Errorf("%s: body missing active nav link", tc.name)
 		}
 	}
 }

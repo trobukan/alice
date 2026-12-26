@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>{{template "head" .}}
+	<script src="/assets/daily-messages.js?v=1" defer></script>
+</head>
+
+<body>{{template "nav" .}}
+	<main class="cards">
+		<article class="card daily-card" data-daily-messages data-day="{{ .Daily.Day }}" data-index="{{ .Daily.Index }}">
+			<p class="kicker">{{ .Content.DailyMessages.Kicker }}</p>
+			{{- range $i, $message := .Content.DailyMessages.Items }}
+			<p class="daily-message" data-daily-message{{ if ne $i $.Daily.Index }} hidden{{ end }}>{{ $message }}</p>
+			{{- end }}
+		</article>
+	</main>
+</body>
+
+</html>
