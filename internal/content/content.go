@@ -42,7 +42,11 @@ type Letter struct {
 }
 
 type Profile struct {
-	Index     string
+	Index   string
+	Choices []ProfileChoice
+}
+
+type ProfileChoice struct {
 	Name      string
 	Avatar    string
 	AvatarAlt string
@@ -95,19 +99,43 @@ func SiteContent() Site {
 			AgeSub:   "que somos pololos.",
 		},
 		Profile: Profile{
-			Index:     "[02]",
-			Name:      "ALICE",
-			Avatar:    "/assets/moox_icon.png",
-			AvatarAlt: "Icono de Alice",
-			Likes: []Like{
+			Index: "[02]",
+			Choices: []ProfileChoice{
 				{
-					Label: "LUGAR FAVORITO",
-					Value: "la playa",
-					Note:  "nos vamos a casar en la playa, yo sé que te encantaría, jiji..",
+					Name:      "ALICE",
+					Avatar:    "/assets/moox_avatar.png",
+					AvatarAlt: "Icono de Alice",
+					Likes: []Like{
+						{
+							Label: "LUGAR FAVORITO",
+							Value: "la playa",
+							Note:  "nos vamos a casar en la playa, yo sé que te encantaría, jiji.",
+						},
+						{Label: "COMIDA", Value: "sushi, pastel de choclo"},
+						{
+							Label: "ANIMALES",
+							Value: "gatos, conejos, pandas rojos y ardillas voladoras",
+						},
+						{
+							Label: "FLORES",
+							Value: "camelias, peonías, lirios, gerberas, tulipanes y dalias",
+						},
+					},
 				},
-				{Label: "COMIDA", Value: "sushi, pastel de choclo"},
-				{Label: "ANIMALES", Value: "gatos, conejos, pandas rojos y ardillas voladoras"},
-				{Label: "FLORES", Value: "camelias, peonías, lirios, gerberas, tulipanes y dalias"},
+				{
+					Name:      "JOAO",
+					Avatar:    "/assets/joao_icon.png",
+					AvatarAlt: "Icono de Joao",
+					Likes: []Like{
+						{Label: "LUGAR FAVORITO", Value: "las montañas"},
+						{Label: "COMIDA", Value: "arroz con porotos, tapioca e açaí"},
+						{
+							Label: "ANIMALES",
+							Value: "tigre de las nieves, pandas rojos y dachshunds",
+						},
+						{Label: "FLORES", Value: "peonías, tulipanes, lotos y girasoles"},
+					},
+				},
 			},
 		},
 		Songs: Songs{

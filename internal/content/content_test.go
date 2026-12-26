@@ -42,21 +42,26 @@ func TestSiteContent(t *testing.T) {
 	if site.Profile.Index == "" {
 		t.Error("Profile.Index is empty")
 	}
-	if site.Profile.Name == "" {
-		t.Error("Profile.Name is empty")
+	if len(site.Profile.Choices) == 0 {
+		t.Fatal("Profile.Choices is empty")
 	}
-	if site.Profile.Avatar == "" {
-		t.Error("Profile.Avatar is empty")
-	}
-	if site.Profile.AvatarAlt == "" {
-		t.Error("Profile.AvatarAlt is empty")
-	}
-	if len(site.Profile.Likes) == 0 {
-		t.Error("Profile.Likes is empty")
-	}
-	for i, like := range site.Profile.Likes {
-		if like.Label == "" || like.Value == "" {
-			t.Errorf("Profile.Likes[%d] has empty field: %+v", i, like)
+	for i, choice := range site.Profile.Choices {
+		if choice.Name == "" {
+			t.Errorf("Profile.Choices[%d].Name is empty", i)
+		}
+		if choice.Avatar == "" {
+			t.Errorf("Profile.Choices[%d].Avatar is empty", i)
+		}
+		if choice.AvatarAlt == "" {
+			t.Errorf("Profile.Choices[%d].AvatarAlt is empty", i)
+		}
+		if len(choice.Likes) == 0 {
+			t.Errorf("Profile.Choices[%d].Likes is empty", i)
+		}
+		for j, like := range choice.Likes {
+			if like.Label == "" || like.Value == "" {
+				t.Errorf("Profile.Choices[%d].Likes[%d] has empty field: %+v", i, j, like)
+			}
 		}
 	}
 
@@ -96,7 +101,10 @@ func TestSiteContent(t *testing.T) {
 
 func TestContentAssetsExist(t *testing.T) {
 	site := SiteContent()
-	paths := []string{site.Profile.Avatar}
+	var paths []string
+	for _, choice := range site.Profile.Choices {
+		paths = append(paths, choice.Avatar)
+	}
 	for _, song := range site.Songs.Items {
 		paths = append(paths, song.Cover)
 	}

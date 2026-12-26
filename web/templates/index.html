@@ -7,10 +7,11 @@
 	<meta name="robots" content="noindex">
 	<meta name="theme-color" content="{{ .Content.Meta.ThemeColor }}">
 	<title>{{ .Content.Meta.Title }}</title>
-	<link rel="icon" type="image/png" href="/assets/moox_icon.png">
-	<link rel="apple-touch-icon" href="/assets/moox_icon.png">
+	<link rel="icon" type="image/png" href="/assets/moox_avatar.png">
+	<link rel="apple-touch-icon" href="/assets/moox_avatar.png">
 	<link rel="preconnect" href="https://open.spotify.com">
-	<link rel="stylesheet" href="/assets/style.css?v=8">
+	<link rel="stylesheet" href="/assets/style.css?v=10">
+	<script src="/assets/profile-picker.js?v=2" defer></script>
 </head>
 
 <body>
@@ -38,28 +39,37 @@
 			</section>
 		</article>
 
-		<article class="card profile-card" aria-label="{{ .Content.Profile.Name }}">
-			<p class="index">{{ .Content.Profile.Index }}</p>
+		{{- $profile := .Content.Profile }}
+		{{- $active := index $profile.Choices 0 }}
+		<article class="card profile-card" aria-label="{{ $active.Name }}" data-profile-card>
+			<p class="index">{{ $profile.Index }}</p>
 
-			<header class="identity">
-				<img class="avatar" src="{{ .Content.Profile.Avatar }}" alt="{{ .Content.Profile.AvatarAlt }}" width="96" height="96">
-				<div class="name-row">
-					<p class="name">{{ .Content.Profile.Name }}</p>
-					<svg class="sparkle" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-						<path d="M9 1.5c.35 3.6 3.9 7.15 7.5 7.5-3.6.35-7.15 3.9-7.5 7.5-.35-3.6-3.9-7.15-7.5-7.5 3.6-.35 7.15-3.9 7.5-7.5Z"
-							fill="currentColor" />
-					</svg>
-				</div>
-			</header>
+			<div class="profile-picker" role="group" aria-label="Elegir imagen" data-profile-picker>
+				{{- range $i, $choice := $profile.Choices }}
+				<button type="button" class="picker-card{{ if eq $i 0 }} is-selected{{ end }}" data-name="{{ $choice.Name }}" aria-label="{{ $choice.Name }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">
+					<img src="{{ $choice.Avatar }}" alt="{{ $choice.AvatarAlt }}" width="256" height="256" draggable="false">
+				</button>
+				{{- end }}
+			</div>
 
-			<dl class="likes">
-				{{- range .Content.Profile.Likes }}
+			<div class="name-row">
+				<p class="name" data-profile-name>{{ $active.Name }}</p>
+				<svg class="sparkle" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+					<path d="M9 1.5c.35 3.6 3.9 7.15 7.5 7.5-3.6.35-7.15 3.9-7.5 7.5-.35-3.6-3.9-7.15-7.5-7.5 3.6-.35 7.15-3.9 7.5-7.5Z"
+						fill="currentColor" />
+				</svg>
+			</div>
+
+			{{- range $i, $choice := $profile.Choices }}
+			<dl class="likes" data-profile-likes{{ if ne $i 0 }} hidden{{ end }}>
+				{{- range $choice.Likes }}
 				<div class="like">
 					<dt>{{ .Label }}</dt>
 					<dd>{{ .Value }}{{ if .Note }}<span class="like-note">{{ .Note }}</span>{{ end }}</dd>
 				</div>
 				{{- end }}
 			</dl>
+			{{- end }}
 		</article>
 
 		<article class="card song-card">
