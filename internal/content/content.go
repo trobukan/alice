@@ -20,7 +20,7 @@ type Site struct {
 	Relationship Relationship
 	Letter       Letter
 	Profile      Profile
-	Song         Song
+	Songs        Songs
 }
 
 type Relationship struct {
@@ -52,12 +52,17 @@ type Profile struct {
 type Like struct {
 	Label string
 	Value string
+	Note  string
+}
+
+type Songs struct {
+	Kicker string
+	Help   string
+	Items  []Song
 }
 
 type Song struct {
-	Kicker      string
 	Title       string
-	Help        string
 	Cover       string
 	CoverAlt    string
 	EmbedURL    string
@@ -95,20 +100,49 @@ func SiteContent() Site {
 			Avatar:    "/assets/moox_icon.png",
 			AvatarAlt: "Icono de Alice",
 			Likes: []Like{
-				{Label: "LUGAR FAVORITO", Value: "la playa"},
+				{
+					Label: "LUGAR FAVORITO",
+					Value: "la playa",
+					Note:  "nos vamos a casar en la playa, yo sé que te encantaría, jiji..",
+				},
 				{Label: "COMIDA", Value: "sushi, pastel de choclo"},
 				{Label: "ANIMALES", Value: "gatos, conejos, pandas rojos y ardillas voladoras"},
 				{Label: "FLORES", Value: "camelias, peonías, lirios, gerberas, tulipanes y dalias"},
 			},
 		},
-		Song: Song{
-			Kicker:      "[03] nuestra canción",
-			Title:       "Tú y Yo - Original",
-			Help:        "toca para escuchar",
-			Cover:       "/assets/cover.jpg",
-			CoverAlt:    "Portada de Tú y Yo - Original",
-			EmbedURL:    "https://open.spotify.com/embed/track/2WvSzsDOhSpZSqRdHwFAQD?utm_source=generator",
-			IFrameTitle: "Tú y Yo - Original en Spotify",
+		Songs: Songs{
+			Kicker: "[03] nuestras canciones",
+			Help:   "toca para escuchar",
+			Items: []Song{
+				{
+					Title:       "Tú y Yo - Original",
+					Cover:       "/assets/cover.jpg",
+					CoverAlt:    "Portada de Tú y Yo - Original",
+					EmbedURL:    "https://open.spotify.com/embed/track/2WvSzsDOhSpZSqRdHwFAQD?utm_source=generator",
+					IFrameTitle: "Tú y Yo - Original en Spotify",
+				},
+				{
+					Title:       "Lamento Boliviano",
+					Cover:       "/assets/lamento-boliviano.jpg",
+					CoverAlt:    "Portada de Lamento Boliviano",
+					EmbedURL:    "https://open.spotify.com/embed/track/6Pur3hWy6Nzc27ilmsp5HA?utm_source=generator",
+					IFrameTitle: "Lamento Boliviano en Spotify",
+				},
+				{
+					Title:       "Es Por Ti",
+					Cover:       "/assets/es-por-ti.jpg",
+					CoverAlt:    "Portada de Es Por Ti",
+					EmbedURL:    "https://open.spotify.com/embed/track/3b1IQflSLrgzYQPGFzI9cl?utm_source=generator",
+					IFrameTitle: "Es Por Ti en Spotify",
+				},
+				{
+					Title:       "La Diferencia",
+					Cover:       "/assets/la-diferencia.jpg",
+					CoverAlt:    "Portada de La Diferencia",
+					EmbedURL:    "https://open.spotify.com/embed/track/3kII7smb04nI2T2vnj5eZr?utm_source=generator",
+					IFrameTitle: "La Diferencia en Spotify",
+				},
+			},
 		},
 	}
 }

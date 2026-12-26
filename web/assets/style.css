@@ -323,6 +323,15 @@ body {
 	color: var(--text);
 }
 
+.like-note {
+	display: block;
+	margin-top: 5px;
+	font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.55;
+	color: var(--muted);
+}
+
 /* Card 3 — song */
 
 .song-card {
@@ -336,6 +345,12 @@ body {
 
 .song-details {
 	margin: 0;
+}
+
+.song-details + .song-details {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--stroke);
 }
 
 .song-details::details-content {

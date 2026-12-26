@@ -60,37 +60,47 @@ func TestSiteContent(t *testing.T) {
 		}
 	}
 
-	if site.Song.Kicker == "" {
-		t.Error("Song.Kicker is empty")
+	if site.Songs.Kicker == "" {
+		t.Error("Songs.Kicker is empty")
 	}
-	if site.Song.Title == "" {
-		t.Error("Song.Title is empty")
+	if site.Songs.Help == "" {
+		t.Error("Songs.Help is empty")
 	}
-	if site.Song.Help == "" {
-		t.Error("Song.Help is empty")
+	if len(site.Songs.Items) == 0 {
+		t.Fatal("Songs.Items is empty")
 	}
-	if site.Song.Cover == "" {
-		t.Error("Song.Cover is empty")
-	}
-	if site.Song.CoverAlt == "" {
-		t.Error("Song.CoverAlt is empty")
-	}
-	if site.Song.IFrameTitle == "" {
-		t.Error("Song.IFrameTitle is empty")
-	}
+	for i, song := range site.Songs.Items {
+		if song.Title == "" {
+			t.Errorf("Songs.Items[%d].Title is empty", i)
+		}
+		if song.Cover == "" {
+			t.Errorf("Songs.Items[%d].Cover is empty", i)
+		}
+		if song.CoverAlt == "" {
+			t.Errorf("Songs.Items[%d].CoverAlt is empty", i)
+		}
+		if song.IFrameTitle == "" {
+			t.Errorf("Songs.Items[%d].IFrameTitle is empty", i)
+		}
 
-	u, err := url.Parse(site.Song.EmbedURL)
-	if err != nil {
-		t.Errorf("Song.EmbedURL is invalid: %v", err)
-	}
-	if u.Scheme != "https" || u.Host != "open.spotify.com" {
-		t.Errorf("Song.EmbedURL = %q, want https://open.spotify.com/...", site.Song.EmbedURL)
+		u, err := url.Parse(song.EmbedURL)
+		if err != nil {
+			t.Errorf("Songs.Items[%d].EmbedURL is invalid: %v", i, err)
+			continue
+		}
+		if u.Scheme != "https" || u.Host != "open.spotify.com" {
+			t.Errorf("Songs.Items[%d].EmbedURL = %q, want https://open.spotify.com/...", i, song.EmbedURL)
+		}
 	}
 }
 
 func TestContentAssetsExist(t *testing.T) {
 	site := SiteContent()
-	for _, path := range []string{site.Profile.Avatar, site.Song.Cover} {
+	paths := []string{site.Profile.Avatar}
+	for _, song := range site.Songs.Items {
+		paths = append(paths, song.Cover)
+	}
+	for _, path := range paths {
 		name, ok := strings.CutPrefix(path, "/assets/")
 		if !ok {
 			t.Errorf("asset path %q does not start with /assets/", path)

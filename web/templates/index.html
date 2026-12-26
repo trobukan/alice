@@ -10,7 +10,7 @@
 	<link rel="icon" type="image/png" href="/assets/moox_icon.png">
 	<link rel="apple-touch-icon" href="/assets/moox_icon.png">
 	<link rel="preconnect" href="https://open.spotify.com">
-	<link rel="stylesheet" href="/assets/style.css?v=7">
+	<link rel="stylesheet" href="/assets/style.css?v=8">
 </head>
 
 <body>
@@ -56,21 +56,22 @@
 				{{- range .Content.Profile.Likes }}
 				<div class="like">
 					<dt>{{ .Label }}</dt>
-					<dd>{{ .Value }}</dd>
+					<dd>{{ .Value }}{{ if .Note }}<span class="like-note">{{ .Note }}</span>{{ end }}</dd>
 				</div>
 				{{- end }}
 			</dl>
 		</article>
 
 		<article class="card song-card">
-			<p class="kicker song-kicker">{{ .Content.Song.Kicker }}</p>
+			<p class="kicker song-kicker">{{ .Content.Songs.Kicker }}</p>
 
+			{{- range .Content.Songs.Items }}
 			<details class="song-details">
 				<summary class="song-row">
-					<img class="cover" src="{{ .Content.Song.Cover }}" alt="{{ .Content.Song.CoverAlt }}" width="44" height="44">
+					<img class="cover" src="{{ .Cover }}" alt="{{ .CoverAlt }}" width="44" height="44">
 					<span class="song-info">
-						<span class="song-title">{{ .Content.Song.Title }}</span>
-						<span class="song-help">{{ .Content.Song.Help }}</span>
+						<span class="song-title">{{ .Title }}</span>
+						<span class="song-help">{{ $.Content.Songs.Help }}</span>
 					</span>
 					<svg class="play" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
 						<path d="M16 13.2 26.6 20 16 26.8Z" fill="currentColor" />
@@ -78,13 +79,14 @@
 				</summary>
 
 				<div class="song-player">
-					<iframe title="{{ .Content.Song.IFrameTitle }}"
-						src="{{ .Content.Song.EmbedURL }}"
+					<iframe title="{{ .IFrameTitle }}"
+						src="{{ .EmbedURL }}"
 						width="100%" height="152" frameborder="0"
 						allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
 						loading="lazy"></iframe>
 				</div>
 			</details>
+			{{- end }}
 		</article>
 	</main>
 </body>
