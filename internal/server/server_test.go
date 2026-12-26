@@ -57,6 +57,40 @@ func TestHomeGolden(t *testing.T) {
 	}
 }
 
+func TestSectionPages(t *testing.T) {
+	h := testHandler()
+	pages := []struct {
+		path   string
+		active string
+		title  string
+	}{
+		{"/nuestra-historia", "historia", "nuestra historia"},
+		{"/mensajes-diarios", "mensajes", "mensajes diarios"},
+		{"/recuerdos", "recuerdos", "recuerdos"},
+	}
+	for _, p := range pages {
+		req := httptest.NewRequest(http.MethodGet, p.path, nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusOK {
+			t.Errorf("%s: status = %d, want %d", p.path, rec.Code, http.StatusOK)
+			continue
+		}
+		if got := rec.Header().Get("Content-Type"); !strings.HasPrefix(got, "text/html") {
+			t.Errorf("%s: Content-Type = %q, want text/html", p.path, got)
+		}
+		body := rec.Body.String()
+		active := `href="` + p.path + `" class="is-active" aria-current="page"`
+		if !strings.Contains(body, active) {
+			t.Errorf("%s: body missing active nav link %s", p.path, active)
+		}
+		if !strings.Contains(body, p.title) {
+			t.Errorf("%s: body missing section title %q", p.path, p.title)
+		}
+	}
+}
+
 func TestHealth(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	rec := httptest.NewRecorder()

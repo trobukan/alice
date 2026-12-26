@@ -17,20 +17,27 @@ func mustLoadLocation(name string) *time.Location {
 
 type Site struct {
 	Meta         Meta
+	Nav          []NavItem
 	Relationship Relationship
 	Letter       Letter
 	Profile      Profile
 	Songs        Songs
 }
 
-type Relationship struct {
-	Since    time.Time
-	Location *time.Location
-}
-
 type Meta struct {
 	Title      string
 	ThemeColor string
+}
+
+type NavItem struct {
+	Key   string
+	Label string
+	Href  string
+}
+
+type Relationship struct {
+	Since    time.Time
+	Location *time.Location
 }
 
 type Letter struct {
@@ -78,6 +85,12 @@ func SiteContent() Site {
 		Meta: Meta{
 			Title:      "Para Alice",
 			ThemeColor: "#f7fbfe",
+		},
+		Nav: []NavItem{
+			{Key: "inicio", Label: "inicio", Href: "/"},
+			{Key: "historia", Label: "nuestra historia", Href: "/nuestra-historia"},
+			{Key: "mensajes", Label: "mensajes diarios", Href: "/mensajes-diarios"},
+			{Key: "recuerdos", Label: "recuerdos", Href: "/recuerdos"},
 		},
 		Relationship: Relationship{
 			Since:    time.Date(2026, time.August, 27, 0, 0, 0, 0, loveLocation),
@@ -128,7 +141,7 @@ func SiteContent() Site {
 					AvatarAlt: "Icono de Joao",
 					Likes: []Like{
 						{Label: "LUGAR FAVORITO", Value: "las montañas"},
-						{Label: "COMIDA", Value: "arroz con porotos, tapioca e açaí"},
+						{Label: "COMIDA", Value: "arroz con porotos, tapioca y açaí"},
 						{
 							Label: "ANIMALES",
 							Value: "tigre de las nieves, pandas rojos y dachshunds",

@@ -1,20 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="robots" content="noindex">
-	<meta name="theme-color" content="{{ .Content.Meta.ThemeColor }}">
-	<title>{{ .Content.Meta.Title }}</title>
-	<link rel="icon" type="image/png" href="/assets/moox_avatar.png">
-	<link rel="apple-touch-icon" href="/assets/moox_avatar.png">
-	<link rel="preconnect" href="https://open.spotify.com">
-	<link rel="stylesheet" href="/assets/style.css?v=10">
+<head>{{template "head" .}}
 	<script src="/assets/profile-picker.js?v=2" defer></script>
 </head>
 
-<body>
+<body>{{template "nav" .}}
 	<main class="cards">
 		<article class="card letter-card">
 			<header class="letter-head">

@@ -20,6 +20,23 @@ func TestSiteContent(t *testing.T) {
 		t.Errorf("Meta.ThemeColor = %q, want hex color", site.Meta.ThemeColor)
 	}
 
+	if len(site.Nav) == 0 {
+		t.Fatal("Nav is empty")
+	}
+	navKeys := make(map[string]bool, len(site.Nav))
+	for i, item := range site.Nav {
+		if item.Key == "" || item.Label == "" || item.Href == "" {
+			t.Errorf("Nav[%d] has empty field: %+v", i, item)
+		}
+		if navKeys[item.Key] {
+			t.Errorf("Nav[%d].Key = %q is duplicated", i, item.Key)
+		}
+		navKeys[item.Key] = true
+		if !strings.HasPrefix(item.Href, "/") {
+			t.Errorf("Nav[%d].Href = %q, want path starting with /", i, item.Href)
+		}
+	}
+
 	if site.Relationship.Since.IsZero() {
 		t.Error("Relationship.Since is zero")
 	}

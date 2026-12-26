@@ -22,6 +22,14 @@ const (
 type page struct {
 	lovers.Lovers
 	Content content.Site
+	Title   string
+	Active  string
+	Section *section
+}
+
+type section struct {
+	Key   string
+	Title string
 }
 
 type app struct {
@@ -35,7 +43,7 @@ func New() http.Handler {
 }
 
 func newHandler(site content.Site, now func() time.Time) http.Handler {
-	tmpl := template.Must(template.ParseFS(web.Files, "templates/index.html"))
+	tmpl := template.Must(template.ParseFS(web.Files, "templates/*.html"))
 	a := &app{tmpl: tmpl, site: site, now: now}
 
 	mux := http.NewServeMux()
@@ -47,26 +55,45 @@ func newHandler(site content.Site, now func() time.Time) http.Handler {
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", assetsHandler(assets)))
 
 	mux.HandleFunc("GET /{$}", a.home)
+	mux.HandleFunc("GET /nuestra-historia", a.section(section{Key: "historia", Title: "nuestra historia"}))
+	mux.HandleFunc("GET /mensajes-diarios", a.section(section{Key: "mensajes", Title: "mensajes diarios"}))
+	mux.HandleFunc("GET /recuerdos", a.section(section{Key: "recuerdos", Title: "recuerdos"}))
 	mux.HandleFunc("GET /health", health)
 
 	return securityHeaders(mux)
 }
 
 func (a *app) home(w http.ResponseWriter, r *http.Request) {
-	var buf bytes.Buffer
-	err := a.tmpl.Execute(&buf, page{
+	a.render(w, "index.html", page{
 		Lovers:  lovers.Since(a.site.Relationship.Since, a.now(), a.site.Relationship.Location),
 		Content: a.site,
+		Title:   a.site.Meta.Title,
+		Active:  "inicio",
 	})
-	if err != nil {
-		slog.Error("render index template", "error", err)
+}
+
+func (a *app) section(sec section) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		a.render(w, "section.html", page{
+			Content: a.site,
+			Title:   sec.Title + " — " + a.site.Meta.Title,
+			Active:  sec.Key,
+			Section: &sec,
+		})
+	}
+}
+
+func (a *app) render(w http.ResponseWriter, name string, data page) {
+	var buf bytes.Buffer
+	if err := a.tmpl.ExecuteTemplate(&buf, name, data); err != nil {
+		slog.Error("render template", "template", name, "error", err)
 		http.Error(w, "internal server error", http.StatusInternalServerError)
 		return
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if _, err := w.Write(buf.Bytes()); err != nil {
-		slog.Error("write index response", "error", err)
+		slog.Error("write response", "template", name, "error", err)
 	}
 }
 

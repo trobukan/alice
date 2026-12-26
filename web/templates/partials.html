@@ -1,0 +1,22 @@
+{{- define "head"}}
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="{{ .Content.Meta.ThemeColor }}">
+	<title>{{ .Title }}</title>
+	<link rel="icon" type="image/png" href="/assets/moox_avatar.png">
+	<link rel="apple-touch-icon" href="/assets/moox_avatar.png">
+	<link rel="preconnect" href="https://open.spotify.com">
+	<link rel="stylesheet" href="/assets/style.css?v=13">
+	<script src="/assets/nav.js?v=1" defer></script>
+{{- end}}
+
+{{- define "nav"}}
+	<header class="site-header">
+		<nav class="site-nav" aria-label="Secciones">
+			{{- range .Content.Nav }}
+			<a href="{{ .Href }}"{{ if eq .Key $.Active }} class="is-active" aria-current="page"{{ end }}>{{ .Label }}</a>
+			{{- end }}
+		</nav>
+	</header>
+{{- end}}
