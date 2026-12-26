@@ -142,6 +142,13 @@ func SiteContent() Site {
 					EmbedURL:    "https://open.spotify.com/embed/track/3kII7smb04nI2T2vnj5eZr?utm_source=generator",
 					IFrameTitle: "La Diferencia en Spotify",
 				},
+				{
+					Title:       "Me Enamore",
+					Cover:       "/assets/me-enamore.jpg",
+					CoverAlt:    "Portada de Me Enamore",
+					EmbedURL:    "https://open.spotify.com/embed/track/0MBAAWsk90ti67B9pHhsNE?utm_source=generator",
+					IFrameTitle: "Me Enamore en Spotify",
+				},
 			},
 		},
 	}
