@@ -140,7 +140,7 @@ func SiteContent() Site {
 			Index: "[02]",
 			Choices: []ProfileChoice{
 				{
-					Name:      "ALICE",
+					Name:      "🇨🇱 ALICE",
 					Avatar:    "/assets/moox_avatar.png",
 					AvatarAlt: "Icono de Alice",
 					Likes: []Like{
@@ -161,7 +161,7 @@ func SiteContent() Site {
 					},
 				},
 				{
-					Name:      "JOAO",
+					Name:      "🇧🇷 JOÃO",
 					Avatar:    "/assets/joao_icon.png",
 					AvatarAlt: "Icono de Joao",
 					Likes: []Like{
