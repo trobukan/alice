@@ -4,6 +4,7 @@
 
 	const picker = card.querySelector("[data-profile-picker]");
 	const nameEl = card.querySelector("[data-profile-name]");
+	const flagEl = card.querySelector("[data-profile-flag]");
 	if (!picker || !nameEl) return;
 
 	const buttons = Array.from(picker.querySelectorAll(".picker-card"));
@@ -23,12 +24,19 @@
 		});
 	}
 
-	function setName(name, animate) {
-		if (nameEl.textContent === name) return;
+	function applyProfile(name, flag) {
+		nameEl.textContent = name;
+		if (flagEl && flag) flagEl.setAttribute("src", flag);
+		card.setAttribute("aria-label", name);
+	}
+
+	function setName(name, flag, animate) {
+		const sameName = nameEl.textContent === name;
+		const sameFlag = !flagEl || !flag || flagEl.getAttribute("src") === flag;
+		if (sameName && sameFlag) return;
 
 		if (!animate || reduceMotion.matches || typeof nameEl.animate !== "function") {
-			nameEl.textContent = name;
-			card.setAttribute("aria-label", name);
+			applyProfile(name, flag);
 			return;
 		}
 
@@ -40,8 +48,7 @@
 			{ duration: 120, easing: "ease-in", fill: "forwards" }
 		);
 		out.onfinish = () => {
-			nameEl.textContent = name;
-			card.setAttribute("aria-label", name);
+			applyProfile(name, flag);
 			out.cancel();
 			nameEl.animate(
 				[
@@ -61,14 +68,15 @@
 
 		setActive(target);
 		const nextName = target.dataset.name || "";
+		const nextFlag = target.dataset.flag || "";
 
 		if (reduceMotion.matches || typeof target.animate !== "function") {
-			setName(nextName, false);
+			setName(nextName, nextFlag, false);
 			return;
 		}
 
 		animating = true;
-		setName(nextName, true);
+		setName(nextName, nextFlag, true);
 
 		const size = target.offsetWidth;
 		const step = picker.clientWidth - size;

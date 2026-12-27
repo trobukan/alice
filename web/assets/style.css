@@ -555,6 +555,16 @@ body {
 	margin-bottom: 24px;
 }
 
+.flag {
+	flex: none;
+	display: block;
+	width: 24px;
+	height: 16px;
+	border-radius: var(--radius);
+	box-shadow: 0 0 0 1px var(--stroke);
+	object-fit: cover;
+}
+
 .name {
 	margin: 0;
 	font-size: 32px;

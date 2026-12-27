@@ -67,6 +67,9 @@ func TestSiteContent(t *testing.T) {
 		if choice.Name == "" {
 			t.Errorf("Profile.Choices[%d].Name is empty", i)
 		}
+		if choice.Flag == "" {
+			t.Errorf("Profile.Choices[%d].Flag is empty", i)
+		}
 		if choice.Avatar == "" {
 			t.Errorf("Profile.Choices[%d].Avatar is empty", i)
 		}
@@ -163,7 +166,7 @@ func TestContentAssetsExist(t *testing.T) {
 	site := SiteContent()
 	var paths []string
 	for _, choice := range site.Profile.Choices {
-		paths = append(paths, choice.Avatar)
+		paths = append(paths, choice.Flag, choice.Avatar)
 	}
 	for _, song := range site.Songs.Items {
 		paths = append(paths, song.Cover)

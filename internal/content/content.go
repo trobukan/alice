@@ -56,6 +56,7 @@ type Profile struct {
 
 type ProfileChoice struct {
 	Name      string
+	Flag      string
 	Avatar    string
 	AvatarAlt string
 	Likes     []Like
@@ -140,7 +141,8 @@ func SiteContent() Site {
 			Index: "[02]",
 			Choices: []ProfileChoice{
 				{
-					Name:      "🇨🇱 ALICE",
+					Name:      "ALICE",
+					Flag:      "/assets/flag-cl.svg",
 					Avatar:    "/assets/moox_avatar.png",
 					AvatarAlt: "Icono de Alice",
 					Likes: []Like{
@@ -161,7 +163,8 @@ func SiteContent() Site {
 					},
 				},
 				{
-					Name:      "🇧🇷 JOÃO",
+					Name:      "JOÃO",
+					Flag:      "/assets/flag-br.svg",
 					Avatar:    "/assets/joao_icon.png",
 					AvatarAlt: "Icono de Joao",
 					Likes: []Like{
