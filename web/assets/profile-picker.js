@@ -5,6 +5,7 @@
 	const picker = card.querySelector("[data-profile-picker]");
 	const nameEl = card.querySelector("[data-profile-name]");
 	const flagEl = card.querySelector("[data-profile-flag]");
+	const sparkleEl = card.querySelector(".sparkle");
 	if (!picker || !nameEl) return;
 
 	const buttons = Array.from(picker.querySelectorAll(".picker-card"));
@@ -60,6 +61,19 @@
 		};
 	}
 
+	function twinkle() {
+		if (!sparkleEl || reduceMotion.matches || typeof sparkleEl.animate !== "function") return;
+
+		sparkleEl.animate(
+			[
+				{ transform: "rotate(0deg) scale(1)", opacity: 1 },
+				{ transform: "rotate(90deg) scale(1.25)", opacity: 0.7, offset: 0.5 },
+				{ transform: "rotate(180deg) scale(1)", opacity: 1 }
+			],
+			{ duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+		);
+	}
+
 	function select(target) {
 		if (animating || target.classList.contains("is-selected")) return;
 
@@ -67,6 +81,7 @@
 		if (!current) return;
 
 		setActive(target);
+		twinkle();
 		const nextName = target.dataset.name || "";
 		const nextFlag = target.dataset.flag || "";
 
