@@ -71,12 +71,13 @@ func newHandler(site content.Site, now func() time.Time, daily DailyMessagesSour
 	mux.HandleFunc("GET /mensajes-diarios", a.dailyMessages)
 	mux.HandleFunc("GET /recuerdos", a.section(section{Key: "recuerdos", Title: "recuerdos"}))
 	mux.HandleFunc("GET /health", health)
+	mux.HandleFunc("/", a.notFound)
 
 	return securityHeaders(mux)
 }
 
 func (a *app) home(w http.ResponseWriter, r *http.Request) {
-	a.render(w, "index.html", page{
+	a.render(w, http.StatusOK, "index.html", page{
 		Lovers:  lovers.Since(a.site.Relationship.Since, a.now(), a.site.Relationship.Location),
 		Content: a.site,
 		Title:   a.site.Meta.Title,
@@ -86,7 +87,7 @@ func (a *app) home(w http.ResponseWriter, r *http.Request) {
 
 func (a *app) section(sec section) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		a.render(w, "section.html", page{
+		a.render(w, http.StatusOK, "section.html", page{
 			Content: a.site,
 			Title:   sec.Title + " — " + a.site.Meta.Title,
 			Active:  sec.Key,
@@ -101,7 +102,7 @@ func (a *app) dailyMessages(w http.ResponseWriter, r *http.Request) {
 		site.DailyMessages.Items = a.daily.Items(r.Context())
 	}
 	now := a.now()
-	a.render(w, "mensajes-diarios.html", page{
+	a.render(w, http.StatusOK, "mensajes-diarios.html", page{
 		Content: site,
 		Title:   site.DailyMessages.Kicker + " — " + site.Meta.Title,
 		Active:  "mensajes",
@@ -112,7 +113,14 @@ func (a *app) dailyMessages(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func (a *app) render(w http.ResponseWriter, name string, data page) {
+func (a *app) notFound(w http.ResponseWriter, r *http.Request) {
+	a.render(w, http.StatusNotFound, "404.html", page{
+		Content: a.site,
+		Title:   "no encontrado — " + a.site.Meta.Title,
+	})
+}
+
+func (a *app) render(w http.ResponseWriter, status int, name string, data page) {
 	var buf bytes.Buffer
 	if err := a.tmpl.ExecuteTemplate(&buf, name, data); err != nil {
 		slog.Error("render template", "template", name, "error", err)
@@ -121,6 +129,7 @@ func (a *app) render(w http.ResponseWriter, name string, data page) {
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(status)
 	if _, err := w.Write(buf.Bytes()); err != nil {
 		slog.Error("write response", "template", name, "error", err)
 	}

@@ -192,6 +192,29 @@ func TestDailyMessagesEmptySource(t *testing.T) {
 	}
 }
 
+func TestNotFound(t *testing.T) {
+	h := testHandler()
+	for _, path := range []string{"/no-existe", "/recuerdos/atras", "/a/b/c"} {
+		req := httptest.NewRequest(http.MethodGet, path, nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusNotFound {
+			t.Errorf("%s: status = %d, want %d", path, rec.Code, http.StatusNotFound)
+		}
+		if got := rec.Header().Get("Content-Type"); !strings.HasPrefix(got, "text/html") {
+			t.Errorf("%s: Content-Type = %q, want text/html", path, got)
+		}
+
+		body := rec.Body.String()
+		for _, want := range []string{"esta página no existe", `href="/"`, "no encontrado — Para Alice"} {
+			if !strings.Contains(body, want) {
+				t.Errorf("%s: body missing %q", path, want)
+			}
+		}
+	}
+}
+
 func TestHealth(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	rec := httptest.NewRecorder()
@@ -226,16 +249,6 @@ func TestAssets(t *testing.T) {
 		if rec.Code != http.StatusNotFound {
 			t.Errorf("%s: status = %d, want %d", path, rec.Code, http.StatusNotFound)
 		}
-	}
-}
-
-func TestNotFound(t *testing.T) {
-	req := httptest.NewRequest(http.MethodGet, "/missing", nil)
-	rec := httptest.NewRecorder()
-	testHandler().ServeHTTP(rec, req)
-
-	if rec.Code != http.StatusNotFound {
-		t.Errorf("status = %d, want %d", rec.Code, http.StatusNotFound)
 	}
 }
 

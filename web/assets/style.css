@@ -637,6 +637,46 @@ body {
 	color: var(--muted);
 }
 
+/* Not found */
+
+.not-found-card {
+	padding: 34px var(--pad);
+}
+
+.not-found-title {
+	margin: 0 0 16px;
+	max-width: 440px;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: -0.1px;
+	color: var(--text);
+}
+
+.not-found-help {
+	margin: 0;
+	font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--muted);
+}
+
+.not-found-help a {
+	color: var(--blue);
+	text-decoration: none;
+	border-bottom: 1px solid currentColor;
+}
+
+.not-found-help a:hover {
+	border-bottom-color: transparent;
+}
+
+.not-found-help a:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
 .song-kicker {
 	margin-bottom: 12px;
 	line-height: 1.42;
