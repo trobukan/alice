@@ -6,3 +6,6 @@ services:
     buildCommand: go build -tags netgo -ldflags '-s -w' -o app ./cmd/alice
     startCommand: ./app
     healthCheckPath: /health
+    envVars:
+      - key: DAILY_MESSAGES_CSV_URL
+        sync: false

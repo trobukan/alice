@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/trobukan/alice/internal/dailymessages"
 	"github.com/trobukan/alice/internal/server"
 )
 
@@ -19,9 +20,15 @@ func Run() {
 		port = "8080"
 	}
 
+	rawSource := os.Getenv("DAILY_MESSAGES_CSV_URL")
+	if rawSource == "" {
+		slog.Warn("DAILY_MESSAGES_CSV_URL is not set; daily messages will be empty")
+	}
+	daily := dailymessages.New(rawSource, dailymessages.DefaultTTL)
+
 	srv := &http.Server{
 		Addr:              ":" + port,
-		Handler:           server.New(),
+		Handler:           server.New(daily),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      15 * time.Second,

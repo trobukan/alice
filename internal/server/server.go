@@ -2,6 +2,7 @@ package server
 
 import (
 	"bytes"
+	"context"
 	"html/template"
 	"io/fs"
 	"log/slog"
@@ -38,19 +39,24 @@ type daily struct {
 	Day   int
 }
 
+type DailyMessagesSource interface {
+	Items(ctx context.Context) []string
+}
+
 type app struct {
-	tmpl *template.Template
-	site content.Site
-	now  func() time.Time
+	tmpl  *template.Template
+	site  content.Site
+	now   func() time.Time
+	daily DailyMessagesSource
 }
 
-func New() http.Handler {
-	return newHandler(content.SiteContent(), time.Now)
+func New(daily DailyMessagesSource) http.Handler {
+	return newHandler(content.SiteContent(), time.Now, daily)
 }
 
-func newHandler(site content.Site, now func() time.Time) http.Handler {
+func newHandler(site content.Site, now func() time.Time, daily DailyMessagesSource) http.Handler {
 	tmpl := template.Must(template.ParseFS(web.Files, "templates/*.html"))
-	a := &app{tmpl: tmpl, site: site, now: now}
+	a := &app{tmpl: tmpl, site: site, now: now, daily: daily}
 
 	mux := http.NewServeMux()
 
@@ -90,14 +96,18 @@ func (a *app) section(sec section) http.HandlerFunc {
 }
 
 func (a *app) dailyMessages(w http.ResponseWriter, r *http.Request) {
+	site := a.site
+	if a.daily != nil {
+		site.DailyMessages.Items = a.daily.Items(r.Context())
+	}
 	now := a.now()
 	a.render(w, "mensajes-diarios.html", page{
-		Content: a.site,
-		Title:   a.site.DailyMessages.Kicker + " — " + a.site.Meta.Title,
+		Content: site,
+		Title:   site.DailyMessages.Kicker + " — " + site.Meta.Title,
 		Active:  "mensajes",
 		Daily: &daily{
-			Index: a.site.DailyMessages.IndexAt(now),
-			Day:   a.site.DailyMessages.DayNumber(now),
+			Index: site.DailyMessages.IndexAt(now),
+			Day:   site.DailyMessages.DayNumber(now),
 		},
 	})
 }

@@ -220,10 +220,6 @@ func SiteContent() Site {
 		DailyMessages: DailyMessages{
 			Kicker: "mensajes diarios",
 			Start:  time.Date(2026, time.December, 26, 0, 0, 0, 0, loveLocation),
-			Items: []string{
-				`Si hubiéramos sido girasoles, te habría confundido con la mañana. Mientras las demás flores miraban al cielo, yo solo te habría seguido a vos, preguntándome por qué le decían “luz del sol” a lo que en realidad era tu rostro.`,
-				`tus ojos son una guerra en la que no me importaria morir`,
-			},
 		},
 	}
 }

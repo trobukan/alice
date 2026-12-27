@@ -2,6 +2,7 @@ package server
 
 import (
 	"bytes"
+	"context"
 	"flag"
 	"net/http"
 	"net/http/httptest"
@@ -20,7 +21,15 @@ var update = flag.Bool("update", false, "update golden files")
 func testHandler() http.Handler {
 	return newHandler(content.SiteContent(), func() time.Time {
 		return time.Date(2026, time.December, 23, 12, 0, 0, 0, time.UTC)
-	})
+	}, nil)
+}
+
+type stubDailyMessages struct {
+	items []string
+}
+
+func (s stubDailyMessages) Items(context.Context) []string {
+	return s.items
 }
 
 func TestHomeGolden(t *testing.T) {
@@ -106,7 +115,7 @@ func TestDailyMessages(t *testing.T) {
 		{"next day in santiago", time.Date(2026, time.December, 27, 3, 0, 0, 0, time.UTC), 1, "segundo"},
 	}
 	for _, tc := range cases {
-		h := newHandler(site, func() time.Time { return tc.now })
+		h := newHandler(site, func() time.Time { return tc.now }, nil)
 		req := httptest.NewRequest(http.MethodGet, "/mensajes-diarios", nil)
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
@@ -132,6 +141,54 @@ func TestDailyMessages(t *testing.T) {
 		if !strings.Contains(body, `href="/mensajes-diarios" class="is-active" aria-current="page"`) {
 			t.Errorf("%s: body missing active nav link", tc.name)
 		}
+	}
+}
+
+func TestDailyMessagesFromSource(t *testing.T) {
+	h := newHandler(
+		content.SiteContent(),
+		func() time.Time { return time.Date(2026, time.December, 27, 15, 0, 0, 0, time.UTC) },
+		stubDailyMessages{items: []string{"desde la planilla", "otra"}},
+	)
+
+	req := httptest.NewRequest(http.MethodGet, "/mensajes-diarios", nil)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d", rec.Code, http.StatusOK)
+	}
+	body := rec.Body.String()
+	if !strings.Contains(body, `data-index="1"`) {
+		t.Errorf("body missing data-index=1")
+	}
+	if !strings.Contains(body, `<p class="daily-message" data-daily-message>otra</p>`) {
+		t.Errorf("body missing visible message from source")
+	}
+	if !strings.Contains(body, `<p class="daily-message" data-daily-message hidden>desde la planilla</p>`) {
+		t.Errorf("body missing hidden message from source")
+	}
+}
+
+func TestDailyMessagesEmptySource(t *testing.T) {
+	site := content.SiteContent()
+	site.DailyMessages.Items = []string{"no deberia verse"}
+
+	h := newHandler(
+		site,
+		func() time.Time { return time.Date(2026, time.December, 27, 15, 0, 0, 0, time.UTC) },
+		stubDailyMessages{},
+	)
+
+	req := httptest.NewRequest(http.MethodGet, "/mensajes-diarios", nil)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d", rec.Code, http.StatusOK)
+	}
+	if body := rec.Body.String(); strings.Contains(body, "no deberia verse") {
+		t.Errorf("body should not contain static messages when a source is set")
 	}
 }
 

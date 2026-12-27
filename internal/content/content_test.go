@@ -89,7 +89,9 @@ func TestSiteContent(t *testing.T) {
 	if site.DailyMessages.Start.IsZero() {
 		t.Error("DailyMessages.Start is zero")
 	}
-	requireStrings(t, "DailyMessages.Items", site.DailyMessages.Items)
+	if len(site.DailyMessages.Items) != 0 {
+		t.Errorf("DailyMessages.Items = %d items, want empty (messages come from the sheet)", len(site.DailyMessages.Items))
+	}
 
 	if site.Songs.Kicker == "" {
 		t.Error("Songs.Kicker is empty")
