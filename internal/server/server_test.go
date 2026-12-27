@@ -252,6 +252,31 @@ func TestAssets(t *testing.T) {
 	}
 }
 
+func TestManifest(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "/manifest.webmanifest", nil)
+	rec := httptest.NewRecorder()
+	testHandler().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d", rec.Code, http.StatusOK)
+	}
+	if got, want := rec.Header().Get("Content-Type"), "application/manifest+json"; got != want {
+		t.Errorf("Content-Type = %q, want %q", got, want)
+	}
+	body := rec.Body.String()
+	for _, want := range []string{
+		`"name": "Para Alice"`,
+		`"start_url": "/"`,
+		`"display": "standalone"`,
+		`/assets/icon-192.png`,
+		`/assets/icon-512.png`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("body missing %q", want)
+		}
+	}
+}
+
 func TestSecurityHeaders(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/", nil)
 	rec := httptest.NewRecorder()

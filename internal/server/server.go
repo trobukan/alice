@@ -71,6 +71,7 @@ func newHandler(site content.Site, now func() time.Time, daily DailyMessagesSour
 	mux.HandleFunc("GET /mensajes-diarios", a.dailyMessages)
 	mux.HandleFunc("GET /recuerdos", a.section(section{Key: "recuerdos", Title: "recuerdos"}))
 	mux.HandleFunc("GET /health", health)
+	mux.HandleFunc("GET /manifest.webmanifest", manifest)
 	mux.HandleFunc("/", a.notFound)
 
 	return securityHeaders(mux)
@@ -139,6 +140,20 @@ func health(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	if _, err := w.Write([]byte("ok")); err != nil {
 		slog.Error("write health response", "error", err)
+	}
+}
+
+func manifest(w http.ResponseWriter, r *http.Request) {
+	data, err := web.Files.ReadFile("manifest.webmanifest")
+	if err != nil {
+		slog.Error("read manifest", "error", err)
+		http.Error(w, "internal server error", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/manifest+json")
+	w.Header().Set("Cache-Control", assetCacheControl)
+	if _, err := w.Write(data); err != nil {
+		slog.Error("write manifest", "error", err)
 	}
 }
 
