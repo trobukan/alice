@@ -27,6 +27,13 @@ type page struct {
 	Active  string
 	Section *section
 	Daily   *daily
+	Age     *age
+}
+
+type age struct {
+	Since    int64
+	Timezone string
+	Clock    string
 }
 
 type section struct {
@@ -78,11 +85,18 @@ func newHandler(site content.Site, now func() time.Time, daily DailyMessagesSour
 }
 
 func (a *app) home(w http.ResponseWriter, r *http.Request) {
+	now := a.now()
+	rel := a.site.Relationship
 	a.render(w, http.StatusOK, "index.html", page{
-		Lovers:  lovers.Since(a.site.Relationship.Since, a.now(), a.site.Relationship.Location),
+		Lovers:  lovers.Since(rel.Since, now, rel.Location),
 		Content: a.site,
 		Title:   a.site.Meta.Title,
 		Active:  "inicio",
+		Age: &age{
+			Since:    rel.Since.UnixMilli(),
+			Timezone: rel.Location.String(),
+			Clock:    lovers.Clock(rel.Since, now, rel.Location),
+		},
 	})
 }
 

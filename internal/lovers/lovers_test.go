@@ -51,6 +51,47 @@ func TestSince(t *testing.T) {
 	}
 }
 
+func TestClock(t *testing.T) {
+	loc, err := time.LoadLocation("America/Santiago")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	start := time.Date(2026, time.August, 27, 0, 0, 0, 0, loc)
+	cases := []struct {
+		name string
+		now  time.Time
+		want string
+	}{
+		{
+			name: "before start",
+			now:  time.Date(2026, time.August, 26, 23, 59, 59, 0, loc),
+			want: "00:00:00",
+		},
+		{
+			name: "start midnight",
+			now:  time.Date(2026, time.August, 27, 0, 0, 0, 0, loc),
+			want: "00:00:00",
+		},
+		{
+			name: "local time from UTC",
+			now:  time.Date(2026, time.December, 23, 12, 0, 0, 0, time.UTC),
+			want: "09:00:00",
+		},
+		{
+			name: "late evening local is still previous day in UTC",
+			now:  time.Date(2026, time.December, 24, 2, 30, 15, 0, time.UTC),
+			want: "23:30:15",
+		},
+	}
+
+	for _, tc := range cases {
+		if got := Clock(start, tc.now, loc); got != tc.want {
+			t.Errorf("%s: got %q, want %q", tc.name, got, tc.want)
+		}
+	}
+}
+
 func TestSinceUsesLocationCalendarDate(t *testing.T) {
 	loc, err := time.LoadLocation("America/Santiago")
 	if err != nil {

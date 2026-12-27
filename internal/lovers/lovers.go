@@ -36,6 +36,25 @@ func plural(n int, one, many string) string {
 	return fmt.Sprintf("%d %s", n, many)
 }
 
+// Clock returns the elapsed time since local midnight on now's calendar day,
+// formatted as HH:MM:SS. Before start's local date it returns 00:00:00.
+func Clock(start, now time.Time, loc *time.Location) string {
+	if loc == nil {
+		loc = time.UTC
+	}
+
+	startLocal := start.In(loc)
+	nowLocal := now.In(loc)
+
+	startDate := time.Date(startLocal.Year(), startLocal.Month(), startLocal.Day(), 0, 0, 0, 0, time.UTC)
+	nowDate := time.Date(nowLocal.Year(), nowLocal.Month(), nowLocal.Day(), 0, 0, 0, 0, time.UTC)
+	if nowDate.Before(startDate) {
+		return "00:00:00"
+	}
+
+	return fmt.Sprintf("%02d:%02d:%02d", nowLocal.Hour(), nowLocal.Minute(), nowLocal.Second())
+}
+
 func Since(start, now time.Time, loc *time.Location) Lovers {
 	if loc == nil {
 		loc = time.UTC

@@ -3,6 +3,7 @@
 
 <head>{{template "head" .}}
 	<script src="/assets/profile-picker.js?v=2" defer></script>
+	<script src="/assets/age.js?v=1" defer></script>
 </head>
 
 <body>{{template "nav" .}}
@@ -17,9 +18,10 @@
 				</div>
 			</header>
 
-			<section class="age" aria-label="Tiempo juntos">
+			<section class="age" aria-label="Tiempo juntos" data-age data-since="{{ .Age.Since }}" data-timezone="{{ .Age.Timezone }}">
 				<p class="age-label">{{ .Content.Letter.AgeLabel }}</p>
-				<p class="age-num">{{ .Span }}</p>
+				<p class="age-num" data-age-span>{{ .Span }}</p>
+				<p class="age-clock" data-age-clock>{{ .Age.Clock }}</p>
 				<p class="age-sub">{{ .Content.Letter.AgeSub }}</p>
 			</section>
 
